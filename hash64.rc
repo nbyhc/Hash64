@@ -1,0 +1,59 @@
+// 资源脚本按 UTF-8 读取，确保中文控件文字正确编译
+#pragma code_page(65001)
+#include <windows.h>
+#include "ids.h"
+
+CREATEPROCESS_MANIFEST_RESOURCE_ID RT_MANIFEST "app.manifest"
+
+// 应用图标
+1 ICON "app.ico"
+
+IDD_MAIN DIALOGEX 0, 0, 290, 151
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX
+CAPTION "Hash64 - 文件哈希计算器"
+FONT 9, "Microsoft YaHei UI", 0, 0, 0x1
+BEGIN
+    EDITTEXT        IDC_RESULT, 6, 6, 278, 92, ES_MULTILINE | ES_READONLY | WS_VSCROLL | WS_BORDER | WS_TABSTOP
+
+    LTEXT           "文件", IDC_LBL_FILE, 6, 104, 22, 9
+    CONTROL         "", IDC_PROG_FILE, "msctls_progress32", PBS_SMOOTH | WS_BORDER, 28, 103, 110, 11
+    LTEXT           "总计", IDC_LBL_TOTAL, 152, 104, 22, 9
+    CONTROL         "", IDC_PROG_TOTAL, "msctls_progress32", PBS_SMOOTH | WS_BORDER, 174, 103, 110, 11
+
+    AUTOCHECKBOX    "&版本", IDC_CHK_VER, 6, 118, 43, 10
+    AUTOCHECKBOX    "&日期", IDC_CHK_DATE, 53, 118, 43, 10
+    AUTOCHECKBOX    "&MD5", IDC_CHK_MD5, 100, 118, 43, 10
+    AUTOCHECKBOX    "SHA&1", IDC_CHK_SHA1, 147, 118, 43, 10
+    AUTOCHECKBOX    "&CRC32", IDC_CHK_CRC32, 194, 118, 43, 10
+    AUTOCHECKBOX    "SHA&-256", IDC_CHK_SHA256, 241, 118, 43, 10
+
+    PUSHBUTTON      "&浏览...", IDC_BROWSE, 6, 133, 53, 14
+    PUSHBUTTON      "清&除", IDC_CLEAR, 62, 133, 53, 14
+    PUSHBUTTON      "&复制", IDC_COPY, 118, 133, 53, 14
+    PUSHBUTTON      "&保存...", IDC_SAVE, 174, 133, 53, 14
+    PUSHBUTTON      "&停止", IDC_STOP, 230, 133, 53, 14
+END
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION 1,0,4,0
+PRODUCTVERSION 1,0,4,0
+FILEOS VOS__WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "FileDescription", "Hash64 - File Hash Calculator"
+            VALUE "FileVersion", "1.0.4.0"
+            VALUE "InternalName", "Hash64"
+            VALUE "OriginalFilename", "Hash64.exe"
+            VALUE "ProductName", "Hash64"
+            VALUE "ProductVersion", "1.0.4.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END
